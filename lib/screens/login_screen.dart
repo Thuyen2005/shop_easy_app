@@ -14,9 +14,11 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // Controller cho o username va password
-  final TextEditingController _usernameController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  // Controller cho o username va password (dien san tai khoan mau emilys / emilyspass)
+  final TextEditingController _usernameController =
+      TextEditingController(text: 'emilys');
+  final TextEditingController _passwordController =
+      TextEditingController(text: 'emilyspass');
 
   // Bien an/hien mat khau
   bool _obscurePassword = true;
@@ -132,6 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   // O nhap username
                   TextField(
                     controller: _usernameController,
+                    textCapitalization: TextCapitalization.none,
                     decoration: const InputDecoration(
                       labelText: 'Tên đăng nhập',
                       prefixIcon: Icon(Icons.person_outline),
@@ -144,6 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextField(
                     controller: _passwordController,
                     obscureText: _obscurePassword,
+                    textCapitalization: TextCapitalization.none,
                     decoration: InputDecoration(
                       labelText: 'Mật khẩu',
                       prefixIcon: const Icon(Icons.lock_outlined),
